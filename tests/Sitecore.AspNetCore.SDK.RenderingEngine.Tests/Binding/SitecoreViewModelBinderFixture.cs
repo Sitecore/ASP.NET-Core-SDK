@@ -52,6 +52,7 @@ public class SitecoreViewModelBinderFixture
         f.Inject(actionContext);
         f.Inject(renderingContext);
         f.Inject(controller);
+        f.Inject<TextWriter>(new StringWriter());
     };
 
     [Theory]
