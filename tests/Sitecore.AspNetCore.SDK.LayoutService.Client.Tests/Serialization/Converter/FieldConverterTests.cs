@@ -1,4 +1,5 @@
 ﻿using System.Text.Json;
+using AutoFixture;
 using AwesomeAssertions;
 using Sitecore.AspNetCore.SDK.AutoFixture.Attributes;
 using Sitecore.AspNetCore.SDK.LayoutService.Client.Response.Model;
@@ -14,6 +15,9 @@ namespace Sitecore.AspNetCore.SDK.LayoutService.Client.Tests.Serialization.Conve
 public class FieldConverterTests
 {
     private readonly FieldConverter _sut = new();
+
+    // ReSharper disable once UnusedMember.Global - Used by testing framework
+    public static Action<IFixture> AutoSetup => f => f.Inject(new JsonSerializerOptions());
 
     public static TheoryData<IFieldReader, string> Fields => new()
     {
